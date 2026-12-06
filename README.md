@@ -48,7 +48,10 @@ Lively es gratis: se instala desde la Microsoft Store (busca «Lively Wallpaper�
 ### b) Desde la carpeta del repositorio
 
 1. Descarga o clona este repositorio.
-2. En Lively, añade un fondo nuevo y elige la carpeta `lively/` (o su `index.html`); también vale arrastrar a la ventana de Lively la carpeta `lively/` comprimida en un zip.
+2. Entra en la carpeta `lively/`, selecciona **todo su contenido** (no la carpeta) y comprímelo en un zip: `LivelyInfo.json` tiene que quedar en la raíz del zip.
+3. Arrastra ese zip a la ventana de Lively, como en la opción a.
+
+También puedes arrastrar `lively/index.html` directamente a Lively: el tema funciona, pero Lively quizá no lea su título ni sus propiedades (no está comprobado). El zip es la vía segura.
 
 ### Dos ajustes que conviene activar
 
