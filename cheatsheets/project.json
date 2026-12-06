@@ -1,0 +1,105 @@
+{
+  "type": "web",
+  "file": "index.html",
+  "preview": "preview.jpg",
+  "title": "Cheat sheets",
+  "description": "Chuletas de comandos con un tema por herramienta (VS Code, Docker, Git, Python...). Fondo animado, mi chuleta y comandos propios. Todo en español y sin internet.",
+  "general": {
+    "properties": {
+      "safeleft": {
+        "order": 1,
+        "text": "Margen izquierdo (px, iconos del escritorio)",
+        "type": "slider",
+        "min": 0,
+        "max": 400,
+        "step": 10,
+        "value": 0
+      },
+      "safebottom": {
+        "order": 2,
+        "text": "Margen inferior (px, barra de tareas)",
+        "type": "slider",
+        "min": 0,
+        "max": 400,
+        "step": 10,
+        "value": 0
+      },
+      "starttab": {
+        "order": 3,
+        "text": "Pestaña inicial",
+        "type": "combo",
+        "value": "mine",
+        "options": [
+          {
+            "label": "Mi chuleta",
+            "value": "mine"
+          },
+          {
+            "label": "VS Code",
+            "value": "vscode"
+          },
+          {
+            "label": "Docker",
+            "value": "docker"
+          },
+          {
+            "label": "Compose",
+            "value": "compose"
+          },
+          {
+            "label": "Git",
+            "value": "git"
+          },
+          {
+            "label": "Terminal Windows (PowerShell)",
+            "value": "pwsh"
+          },
+          {
+            "label": "Atajos de Windows",
+            "value": "win"
+          },
+          {
+            "label": "Ubuntu",
+            "value": "ubuntu"
+          },
+          {
+            "label": "Bash",
+            "value": "bash"
+          },
+          {
+            "label": "PostgreSQL",
+            "value": "postgres"
+          },
+          {
+            "label": "SQL",
+            "value": "sql"
+          },
+          {
+            "label": "FastAPI",
+            "value": "fastapi"
+          },
+          {
+            "label": "Python",
+            "value": "python"
+          },
+          {
+            "label": "JavaScript",
+            "value": "js"
+          },
+          {
+            "label": "CSS",
+            "value": "css"
+          },
+          {
+            "label": "HTML",
+            "value": "html"
+          },
+          {
+            "label": "IA",
+            "value": "ia"
+          }
+        ]
+      }
+    }
+  }
+}

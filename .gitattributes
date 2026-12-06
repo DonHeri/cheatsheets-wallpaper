@@ -1,0 +1,5 @@
+* text=auto
+cheatsheets/datos/** text eol=lf
+cheatsheets/css/temas.css text eol=lf
+*.jpg binary
+*.ps1 text eol=crlf

@@ -1,0 +1,1 @@
+(window.CS_FONDOS = window.CS_FONDOS || {})["mine"] = [{"s": "L1", "k": "code", "lang": "py", "lines": ["# mi chuleta", "# pasa el raton por un comando", "# y pulsa la estrella para guardarlo", "", "chuleta = []"], "cps": 9}, {"s": "B1", "k": "stream", "rate": 0.25, "tpl": ["<dm>{t}<\/dm> esperando comandos..."]}, {"s": "R", "k": "stream", "rate": 0.3, "tpl": ["<dm>{t}<\/dm>"]}];
