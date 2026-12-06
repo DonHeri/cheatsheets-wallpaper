@@ -37,7 +37,7 @@ Todo el tema está en `cheatsheets/`. Es la carpeta que carga WE.
 - `cats`: lista de categorías `{ "n": nombre, "k": tipo de resaltado, "c": [ [comando, descripción, riesgo], ... ] }`.
 - **Riesgo** (tercer valor de cada comando): `s` seguro (sin marca), `a` atención (etiqueta «atención»), `p` peligroso (etiqueta «peligroso»).
 - Opcionales: `aviso` (texto de aviso sobre las pestañas) y `subs` (subpestañas: lista de `{ id, n, kind?, note?, panels: [ {n, k, h?, c} ] }`; la hoja `ia.js` las usa, y con `kind: "eq"` hace una tabla de equivalencias). Cuando hay `subs`, `cats` se construye solo a partir de sus `panels`.
-- Un comando puede llevar un cuarto valor opcional (objeto) (se usa en `ia.js` para equivalencias); no lo uses sin mirar `ia.js` antes.
+- Un comando puede llevar un cuarto valor opcional (tipo de resaltado propio: `cli`, `eq`, `w`…) y un quinto (objeto de opciones, p. ej. `{x:[…]}` en equivalencias), como en `['/clear', '…', 'a', 'cli', {}]` de `ia.js`. Mira `ia.js` antes de usarlos.
 - Los textos con `</` deben escribirse `<\/` (el archivo es un `<script>`).
 
 **`orden.js`**: `window.CS_ORDEN = ["vscode", "docker", ...];` El orden es el de las pestañas. La numeración `1:`, `2:`... sale de la posición.
