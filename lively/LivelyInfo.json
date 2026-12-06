@@ -3,7 +3,7 @@
   "Title": "Cheat sheets",
   "Thumbnail": "preview.jpg",
   "Preview": "preview.jpg",
-  "Desc": "Chuletas de comandos en español con un tema por herramienta (VS Code, Docker, Git, Python...). Sin internet.",
+  "Desc": "Chuletas de comandos en español con un tema por herramienta (VS Code, Docker, Git, Python...). Sin internet. Activa en Ajustes > Fondo de pantalla: Entrada = Teclado y Caché de disco duro, o se pierden tus ajustes al cerrar Lively.",
   "Author": "DonHeri",
   "License": "MIT",
   "Contact": "https://github.com/DonHeri",

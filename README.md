@@ -44,6 +44,7 @@ Lively es gratis: se instala desde la Microsoft Store (busca «Lively Wallpaper�
 
 1. Descarga `cheatsheets-lively-vX.Y.Z.zip` de la última *release* de este repositorio. No lo descomprimas.
 2. Abre Lively y arrastra el zip a su ventana. Aparece «Cheat sheets» en tu biblioteca; púlsalo para ponerlo de fondo.
+3. **Activa la caché de disco y el teclado** (pasos en «Dos ajustes que conviene activar», más abajo). Si te lo saltas, el tema funciona, pero pierde tus ajustes cada vez que cierras Lively.
 
 ### b) Desde la carpeta del repositorio
 
@@ -55,10 +56,15 @@ También puedes arrastrar `lively/index.html` directamente a Lively: el tema fun
 
 ### Dos ajustes que conviene activar
 
-En los ajustes de Lively (el engranaje de la ventana principal):
+**Sin la caché de disco, Lively olvida al cerrarse tus ajustes, tus favoritos de «mi chuleta» y tus comandos propios.** Viene desactivada. Se hace una sola vez:
 
-- **Fondo de pantalla → Entrada → Teclado** (en lugar de «Ratón» o «Ninguna»): sin esto no llegan los clics ni el teclado al fondo. Con «Teclado» llegan el ratón y el teclado.
-- **Fondo de pantalla → Navegador web → Caché de disco duro**: actívala. Si está desactivada (viene así por defecto), Lively olvida al cerrarse tus ajustes, tus favoritos de «mi chuleta» y tus comandos propios.
+1. En la ventana de Lively, pulsa el **engranaje** de arriba a la derecha (Ajustes).
+2. Entra en la pestaña **Fondo de pantalla**.
+3. En **Entrada**, abre el desplegable (dice «Ratón») y elige **Teclado**. Con «Teclado» llegan el ratón y el teclado; sin él no puedes escribir comandos propios.
+4. Baja hasta **Navegador web** y activa **Caché de disco duro**.
+5. Cierra Lively del todo (clic derecho en su icono de la bandeja → salir) y vuelve a abrirlo, para que la caché empiece a funcionar.
+
+Para comprobarlo: cambia algo en el ⚙, cierra y abre Lively, y mira que sigue igual.
 
 ### Cómo se maneja en Lively
 
