@@ -108,6 +108,15 @@ Con `index.html` abierto en un navegador puedes añadir tus propios comandos a c
 
 El tema no se conecta a internet ni envía nada a ningún sitio. Lo que guarda (ajustes, mi chuleta y comandos propios) se queda en el almacenamiento local del equipo: el de Wallpaper Engine, o el del navegador si lo abres en uno.
 
+## Adaptarlo con tu agente de IA
+
+El repositorio incluye un `AGENTS.md` que explica al agente cómo está montado el tema y qué no se puede romper. Para cambiarlo a tu gusto:
+
+1. Clona el repositorio (o descárgalo y descomprímelo).
+2. Abre tu agente de IA (Claude Code, Codex, Gemini, Cursor…) en esa carpeta. Lee `AGENTS.md` solo; Claude Code lo lee a través de `CLAUDE.md`.
+3. Pídele lo que quieras, por ejemplo: «cambia los colores de la pestaña git», «añade una pestaña de Rust» o «añade estos diez comandos a la hoja de Docker».
+4. Abre `cheatsheets/index.html` en el navegador para ver el resultado y, si lo usas en Wallpaper Engine, vuelve a importarlo (el editor copia la carpeta).
+
 ## Autor
 
 DonHeri — https://github.com/DonHeri
