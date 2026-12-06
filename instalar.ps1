@@ -115,7 +115,7 @@ if (Test-Path -LiteralPath $destino) {
 }
 New-Item -ItemType Directory -Force -Path $destino | Out-Null
 # Solo lo que es del tema: si el script esta en una carpeta con mas cosas (Descargas), no se copian.
-foreach ($nombre in @('project.json', 'index.html', 'preview.jpg', 'LICENSE', 'css', 'js', 'datos')) {
+foreach ($nombre in @('project.json', 'index.html', 'preview.jpg', 'preview.gif', 'LICENSE', 'css', 'js', 'datos')) {
     $ruta = Join-Path $origen $nombre
     if (Test-Path -LiteralPath $ruta) { Copy-Item -LiteralPath $ruta -Destination $destino -Recurse -Force }
 }

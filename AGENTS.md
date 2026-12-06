@@ -15,7 +15,7 @@ Las rutas de abajo se dan relativas a `wallpaper-engine/` (en `lively/` son las 
 
 - `index.html`: la página. En el `<head>` declara el listener de WE (`window.wallpaperPropertyListener`), los de Lively (`livelyPropertyListener` y `livelyWallpaperPlaybackChanged`) y el puente `CS_WP`. En el cuerpo, la ventana, las pestañas, el panel de ajustes (`#cfg`), la ventana de mejoras (`#pop`), el formulario de comandos propios y, al final, los `<script>` de datos y de código. El orden de los `<script>` importa.
 - `project.json` (solo en `wallpaper-engine/`): manifiesto de WE (`type: web`, `file`, `preview`, título y las tres propiedades que ve el usuario en el panel de WE: `safeleft`, `safebottom` y `starttab`). En `lively/`, su equivalente es `LivelyProperties.json`.
-- `preview.jpg`: imagen de vista previa del wallpaper.
+- `preview.jpg` y `preview.gif`: vista previa del wallpaper. WE usa el GIF (`"preview"` en `project.json`, menos de 1 MB por el límite de Steam); el JPG lo usan Lively y el README.
 - `css/temas.css`: un bloque `[data-tech="<id>"]{...}` por herramienta, solo variables de color (paleta de cada pestaña). Incluye también `mine` (la pestaña «mi chuleta»).
 - `css/estilos.css`: el resto del estilo (maquetación, panel de ajustes, ventana, CRT...), siempre con las variables de `temas.css`.
 - `js/i18n/es.js`: todos los textos de la interfaz, por clave (`CS_I18N.t(clave)`). El código no lleva cadenas visibles. Los datos de las hojas no pasan por aquí.

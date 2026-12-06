@@ -1,7 +1,7 @@
 {
   "type": "web",
   "file": "index.html",
-  "preview": "preview.jpg",
+  "preview": "preview.gif",
   "title": "Cheat sheets",
   "description": "Chuletas de comandos con un tema por herramienta (VS Code, Docker, Git, Python...). Fondo animado, mi chuleta y comandos propios. Todo en español y sin internet.",
   "general": {
