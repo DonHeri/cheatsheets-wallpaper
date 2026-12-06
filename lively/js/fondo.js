@@ -44,11 +44,15 @@ var KW = {
   py: setOf('from import def return if elif else for while in not and or class lambda with as try except raise pass break continue yield None True False is'),
   js: setOf('const let var function return if else for while of in new class import export from async await try catch throw true false null undefined default'),
   json: setOf('true false null'),
-  sql: setOf('SELECT FROM WHERE JOIN LEFT RIGHT INNER ON GROUP BY ORDER HAVING LIMIT INSERT INTO VALUES UPDATE SET DELETE CREATE TABLE ALTER ADD COLUMN INDEX DROP PRIMARY KEY NOT NULL AND OR IN AS DISTINCT LIKE ILIKE BEGIN COMMIT ROLLBACK WITH RETURNING DEFAULT CONFLICT DO NOTHING EXPLAIN ANALYZE ROLE DATABASE GRANT TO OWNER LOGIN PASSWORD ASC DESC IS COUNT INT TEXT GENERATED ALWAYS IDENTITY EXCLUDED'),
+  sh: setOf('if then else elif fi for in do done while until case esac function local return set trap echo exit'),
+  ps: setOf('function param try catch finally if else elseif foreach return begin process end'),
+  docker: setOf('FROM AS WORKDIR COPY RUN CMD ENV EXPOSE USER ARG HEALTHCHECK ENTRYPOINT'),
+  sql: setOf('SELECT FROM WHERE JOIN LEFT RIGHT INNER ON GROUP BY ORDER HAVING LIMIT INSERT INTO VALUES UPDATE SET DELETE CREATE TABLE ALTER ADD COLUMN INDEX DROP PRIMARY KEY NOT NULL AND OR IN AS DISTINCT LIKE ILIKE BEGIN COMMIT ROLLBACK WITH RETURNING DEFAULT CONFLICT DO NOTHING EXPLAIN ANALYZE ROLE DATABASE GRANT TO OWNER LOGIN PASSWORD ASC DESC IS COUNT INT TEXT GENERATED ALWAYS IDENTITY EXCLUDED BIGINT NUMERIC CHECK REFERENCES EXISTS OVER PARTITION ROW_NUMBER SUM COALESCE RECURSIVE UNION ALL CASE WHEN THEN ELSE END CONCURRENTLY CURRENT_DATE'),
   yaml: setOf('true false'), css: {}, html: {}
 };
 function sp(c, s) { return '<span class="k-' + c + '">' + esc(s) + '</span>'; }
 function hlCss(s) {
+  if (/^\s*\/\*/.test(s)) return sp('dim', s);
   if (/\{\s*$/.test(s)) return sp('cmd', s.replace(/\s*\{\s*$/, '')) + ' {';
   var m = /^(\s*)(--?[\w-]+)(\s*:\s*)(.*)$/.exec(s);
   if (m) return esc(m[1]) + sp('flag', m[2]) + esc(m[3]) + hlVal(m[4]);
@@ -56,6 +60,7 @@ function hlCss(s) {
 }
 function hlVal(v) { return esc(v); }
 function hlHtml(s) {
+  if (/^\s*<!--/.test(s)) return sp('dim', s);
   return esc(s).replace(/(&lt;\/?[\w!-]+)|(&gt;)|("[^"]*")|(\s[\w:-]+)(?==)/g, function (m, t, g, q, a) {
     if (t) return '<span class="k-cmd">' + t + '</span>';
     if (g) return '<span class="k-cmd">' + g + '</span>';
@@ -73,7 +78,7 @@ function hlC(s, l) {
   }
   if (l === 'html') return hlHtml(s);
   if (l === 'css') return hlCss(s);
-  var cmk = (l === 'py' || l === 'yaml') ? '#' : (l === 'sql' ? '--' : (l === 'json' ? null : '//'));
+  var cmk = (l === 'py' || l === 'yaml' || l === 'sh' || l === 'ps' || l === 'docker') ? '#' : (l === 'sql' ? '--' : '//');
   var cidx = -1;
   if (cmk) { var i = s.indexOf(cmk), q = 0, j; if (i > -1) { for (j = 0; j < i; j++) if (s.charAt(j) === '"' || s.charAt(j) === "'") q++; if (q % 2 === 0) cidx = i; } }
   var code = cidx > -1 ? s.slice(0, cidx) : s, com = cidx > -1 ? s.slice(cidx) : '';
@@ -131,7 +136,10 @@ function Blk(sp) {
   this.el = e; this.place(); this.L = []; this.last = null; this.ph = 0; this.i = 0; this.p = 0; this.wt = 0; this.o = 0; this.q = []; this.it = null;
   this.bp = -1; this.li = 0; this.ci = 0; this.done = []; this.fr = 0; this.acc = 0; this.cu = false; this.idle = false; this.tm = 0;
   if (sp.k === 'frames') this.L = sp.lines.map(fill);
+  /* code con varios archivos (sp.files): rota entre ellos, empezando por uno al azar */
+  this.fi = sp.files ? ri(0, sp.files.length - 1) : 0;
 }
+Blk.prototype.src = function () { return this.sp.files ? this.sp.files[this.fi] : this.sp.lines; };
 Blk.prototype.place = function () {
   var g = geo(this.sp.s), e = this.el; this.n = g[3]; this.last = null;
   e.style.left = g[0] + 'px'; e.style.top = g[1] + 'px'; e.style.width = g[2] + 'px'; e.style.height = (g[3] * LH) + 'px';
@@ -169,8 +177,8 @@ Blk.prototype.step = function (dt) {
     }
     if (this.L.length > this.n * 2) this.L.splice(0, this.L.length - this.n);
   } else if (k === 'code') {
-    var lines = sp.lines, lang = sp.lang;
-    if (this.ph === 1) { this.wt -= dt; if (this.wt <= 0) { this.ph = 0; this.li = 0; this.ci = 0; this.done = []; this.fr = 0; } this.compose(); return; }
+    var lines = this.src(), lang = sp.lang;
+    if (this.ph === 1) { this.wt -= dt; if (this.wt <= 0) { if (sp.files) this.fi = (this.fi + 1) % sp.files.length; this.ph = 0; this.li = 0; this.ci = 0; this.done = []; this.fr = 0; } this.compose(); return; }
     var kk = dt * (sp.cps || 28) + this.fr;
     while (kk >= 1 && this.li < lines.length) {
       var ln = lines[this.li];
@@ -179,7 +187,7 @@ Blk.prototype.step = function (dt) {
       else { this.ci++; kk -= 1; }
     }
     this.fr = kk;
-    if (this.li >= lines.length) { this.ph = 1; this.wt = 4 + Math.random() * 2; }
+    if (this.li >= lines.length) { this.ph = 1; this.wt = sp.files ? 7 + Math.random() * 3 : 4 + Math.random() * 2; }
     this.compose();
   } else if (k === 'stream') {
     this.acc += dt * sp.rate;
@@ -190,7 +198,7 @@ Blk.prototype.step = function (dt) {
   }
 };
 Blk.prototype.compose = function () {
-  var lines = this.sp.lines, out = [], j, d = this.done, num;
+  var lines = this.src(), out = [], j, d = this.done, num;
   for (j = 0; j < d.length; j++) { num = j + 1; out.push('<dm>' + (num < 10 ? ' ' : '') + num + '</dm> ' + d[j]); }
   if (this.li < lines.length) { num = this.li + 1; out.push('<dm>' + (num < 10 ? ' ' : '') + num + '</dm> ' + hlBg(lines[this.li].slice(0, this.ci), this.sp.lang)); this.cu = true; }
   else this.cu = false;
