@@ -6,7 +6,7 @@
   <biblioteca>\steamapps\common\wallpaper_engine\projects\myprojects\cheatsheets\.
   No necesita administrador y no toca nada fuera de esa carpeta.
 .PARAMETER Zip
-  Zip del tema. Sin el, usa la carpeta del tema junto al script o el zip de la misma carpeta.
+  Zip del tema para Wallpaper Engine. Sin el, usa la carpeta del tema junto al script (project.json, temas\cheatsheets o wallpaper-engine) o el zip de la misma carpeta.
 .PARAMETER SteamPath
   Carpeta de Steam. Sin ella, se lee del registro (HKCU:\Software\Valve\Steam).
 #>
@@ -33,12 +33,18 @@ if ($Zip) {
     $origen = $aqui
 } elseif (Test-Path (Join-Path $aqui 'temas\cheatsheets\project.json')) {
     $origen = Join-Path $aqui 'temas\cheatsheets'
+} elseif (Test-Path (Join-Path $aqui 'wallpaper-engine\project.json')) {
+    $origen = Join-Path $aqui 'wallpaper-engine'
 } elseif (Test-Path (Join-Path $aqui 'cheatsheets\project.json')) {
-    $origen = Join-Path $aqui 'cheatsheets'
+    $origen = Join-Path $aqui 'cheatsheets'   # nombre antiguo del repo publico
 } else {
-    $candidato = Get-ChildItem -Path $aqui -Filter 'cheatsheets-v*.zip' -File -ErrorAction SilentlyContinue |
+    $candidato = Get-ChildItem -Path $aqui -Filter 'cheatsheets-wallpaper-engine-v*.zip' -File -ErrorAction SilentlyContinue |
         Sort-Object Name | Select-Object -Last 1
-    if (-not $candidato) { Salir-ConError "No encuentro el tema. Pon junto al script el zip cheatsheets-vX.zip o usa -Zip RUTA." }
+    if (-not $candidato) {   # nombre antiguo del zip
+        $candidato = Get-ChildItem -Path $aqui -Filter 'cheatsheets-v*.zip' -File -ErrorAction SilentlyContinue |
+            Sort-Object Name | Select-Object -Last 1
+    }
+    if (-not $candidato) { Salir-ConError "No encuentro el tema. Pon junto al script el zip cheatsheets-wallpaper-engine-vX.zip o usa -Zip RUTA." }
     $Zip = $candidato.FullName
 }
 

@@ -385,6 +385,7 @@ function abrirDatos(modo, texto) {
 }
 function exportOwn() {
   var txt = USR.exportar();
+  if (WP.enLively) { exportarLively(txt); return; }
   try {
     var blob = new Blob([txt], { type: 'application/json' }), a = document.createElement('a');
     a.href = URL.createObjectURL(blob); a.download = 'mis-comandos.json'; document.body.appendChild(a); a.click();
@@ -392,6 +393,17 @@ function exportOwn() {
     toast('toast.exportado');
   } catch (e) {}
   if (!WP.enWE) abrirDatos('exp', txt);   /* en Wallpaper Engine el cuadro de texto va oculto: basta la descarga */
+}
+/* Lively no descarga archivos: se copia el JSON al portapapeles; si falla, se muestra el texto para copiarlo a mano */
+function exportarLively(txt) {
+  function bien() { toast('toast.exportadoPortapapeles', null, 3500); }
+  function mal() { abrirDatos('exp', txt); }
+  function fb() {
+    var a = document.createElement('textarea'), ok = false; a.value = txt; a.style.cssText = 'position:fixed;left:-999px;top:0'; document.body.appendChild(a);
+    a.select(); try { ok = document.execCommand('copy'); } catch (e) {} document.body.removeChild(a);
+    if (ok) bien(); else mal();
+  }
+  try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(bien, fb); else fb(); } catch (e) { fb(); }
 }
 /* resultado de importar(): refresca la hoja y avisa */
 function mostrarImport(r) {
@@ -573,5 +585,32 @@ if (PRUEBA && /[?&]enwe=1(&|$)/.test(QS)) {
   /* con la barra oculta, el engranaje flotante sigue visible para volver a mostrarla */
   var bh = $('#bar-hide'); bh.checked = true; bh.dispatchEvent(new Event('change', { bubbles: true }));
   document.body.setAttribute('data-we-flotante', visible($('#b-cfgf')) ? 'si' : 'no');
+}
+/* prueba (?prueba=1&lively=1): llama a los oyentes de Lively como lo haria Lively y vuelca el resultado en <body data-lively-*> */
+if (PRUEBA && /[?&]lively=1(&|$)/.test(QS)) {
+  setTimeout(function () {
+    function visible(el) { return !!el && getComputedStyle(el).display !== 'none'; }
+    window.livelyPropertyListener('safeleft', 40);
+    window.livelyPropertyListener('safebottom', '60');
+    window.livelyPropertyListener('starttab', 4);   /* indice 4 = git */
+    var b = document.body;
+    b.setAttribute('data-lively-sl', stage.style.getPropertyValue('--sl'));
+    b.setAttribute('data-lively-sb', stage.style.getPropertyValue('--sb'));
+    b.setAttribute('data-lively-tab', cur ? cur.id : '');
+    b.setAttribute('data-lively-flags', [WP.enLively ? 'lively' : '', WP.enWE ? 'we' : '', stage.classList.contains('we') ? 'clase-we' : ''].join(','));
+    toggleCfg(true);
+    b.setAttribute('data-lively-visibles', ['b-add', 'b-imp', 'b-exp', 'd-txt', 'opt-own'].filter(function (id) { return visible(document.getElementById(id)); }).join(','));
+    toggleCfg(false);
+    window.livelyWallpaperPlaybackChanged('{"IsPaused":true}');
+    var p1 = WP.paused;
+    window.livelyWallpaperPlaybackChanged({ IsPaused: false });
+    b.setAttribute('data-lively-pausa', (p1 && !WP.paused) ? 'ok' : 'mal');
+    /* exportar: en Lively copia al portapapeles (aviso) o, si falla, muestra el texto; nunca descarga */
+    $('#b-exp').click();
+    setTimeout(function () {
+      var t = $('#toast');
+      b.setAttribute('data-lively-export', (t.classList.contains('show') && /\.json/.test(t.textContent)) ? 'portapapeles' : (visible($('#datos')) && $('#d-txt').value.indexOf('comandos-propios') > -1 ? 'texto' : 'nada'));
+    }, 600);
+  }, 300);
 }
 })();

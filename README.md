@@ -1,8 +1,23 @@
-# Cheat sheets para Wallpaper Engine
+# Cheat sheets para Wallpaper Engine y Lively
 
-Un fondo de pantalla animado que muestra chuletas de comandos en español, con un tema de color distinto por herramienta: VS Code, Docker, Compose, Git, PowerShell, atajos de Windows, Ubuntu, Bash, PostgreSQL, SQL, FastAPI, Python, JavaScript, CSS, HTML e IA. Funciona sin internet, y también se puede abrir como una página normal en el navegador, sin Wallpaper Engine.
+Un fondo de pantalla animado que muestra chuletas de comandos en español, con un tema de color distinto por herramienta: VS Code, Docker, Compose, Git, PowerShell, atajos de Windows, Ubuntu, Bash, PostgreSQL, SQL, FastAPI, Python, JavaScript, CSS, HTML e IA. Funciona sin internet con **Wallpaper Engine** o con **Lively Wallpaper**, y también se puede abrir como una página normal en el navegador.
 
 ![Vista principal con la pestaña de Git](capturas/1-principal.jpg)
+
+## ¿Wallpaper Engine o Lively?
+
+Elige el programa que ya tengas o el que prefieras: el tema es el mismo y hay una carpeta para cada uno.
+
+| | Lively Wallpaper | Wallpaper Engine |
+| --- | --- | --- |
+| Precio | Gratis y de código abierto | De pago, en Steam |
+| Teclado y ratón | Llegan si pones «Entrada: Teclado» | Llega el ratón (clics y arrastre), no el teclado |
+| Comandos propios (añadir, importar) | **Sí** | No (sin teclado no se puede escribir ni pegar) |
+| Rueda del ratón | No llega (se arrastra) | No llega (se arrastra) |
+| Workshop | No | Sí |
+| Carpeta de este repositorio | `lively/` | `wallpaper-engine/` |
+
+Con Lively puedes usar el teclado y los comandos propios; con Wallpaper Engine tienes el Workshop. Las instrucciones de cada uno están más abajo.
 
 ## Qué hace
 
@@ -21,9 +36,38 @@ La pestaña `ia` reúne comandos de Claude Code y términos de IA:
 
 ![Pestaña de IA](capturas/4-ia.jpg)
 
+## Instalar en Lively Wallpaper
+
+Lively es gratis: se instala desde la Microsoft Store (busca «Lively Wallpaper»).
+
+### a) Con el zip de la release
+
+1. Descarga `cheatsheets-lively-vX.Y.Z.zip` de la última *release* de este repositorio. No lo descomprimas.
+2. Abre Lively y arrastra el zip a su ventana. Aparece «Cheat sheets» en tu biblioteca; púlsalo para ponerlo de fondo.
+
+### b) Desde la carpeta del repositorio
+
+1. Descarga o clona este repositorio.
+2. En Lively, añade un fondo nuevo y elige la carpeta `lively/` (o su `index.html`); también vale arrastrar a la ventana de Lively la carpeta `lively/` comprimida en un zip.
+
+### Dos ajustes que conviene activar
+
+En los ajustes de Lively (el engranaje de la ventana principal):
+
+- **Fondo de pantalla → Entrada → Teclado** (en lugar de «Ratón» o «Ninguna»): sin esto no llegan los clics ni el teclado al fondo. Con «Teclado» llegan el ratón y el teclado.
+- **Fondo de pantalla → Navegador web → Caché de disco duro**: actívala. Si está desactivada (viene así por defecto), Lively olvida al cerrarse tus ajustes, tus favoritos de «mi chuleta» y tus comandos propios.
+
+### Cómo se maneja en Lively
+
+- **Clic** para cambiar de pestaña, abrir categorías, copiar un comando o marcar una estrella. Con el teclado puedes escribir y pegar, así que **los comandos propios sí funcionan** (botón «+ añadir», importar pegando el texto).
+- **La rueda del ratón no llega**: para desplazar la lista, pulsa y arrastra en vertical sobre ella, o usa la barra lateral.
+- **Las descargas no funcionan en Lively**, así que «exportar» copia el texto al portapapeles y avisa («copiado: pégalo en un archivo .json»). Pégalo en un archivo nuevo y guárdalo con extensión `.json`. Si el portapapeles falla, el texto aparece en un cuadro para copiarlo a mano.
+- **Propiedades** (en Lively, desde las opciones de personalización del fondo en tu biblioteca): margen izquierdo, margen inferior y pestaña inicial, que se cambian en vivo.
+- Cuando Lively pausa el fondo (según lo que tengas configurado en sus ajustes), el tema detiene sus animaciones para no gastar procesador.
+
 ## Instalar en Wallpaper Engine
 
-Hace falta la versión de Steam de Wallpaper Engine. Elige una de estas tres vías.
+Hace falta la versión de Steam de Wallpaper Engine. Elige una de estas tres vías. (Usa la carpeta `wallpaper-engine/` de este repositorio, no `lively/`.)
 
 ### a) Desde el Workshop
 
@@ -31,7 +75,7 @@ Cuando se publique, búscalo como «Cheat sheets» en el Workshop de Wallpaper E
 
 ### b) Con el zip de la release y el instalador
 
-1. Descarga `cheatsheets-vX.Y.Z.zip` de la última *release* de este repositorio.
+1. Descarga `cheatsheets-wallpaper-engine-vX.Y.Z.zip` de la última *release* de este repositorio.
 2. Descomprímelo en una carpeta.
 3. Clic derecho sobre `instalar.ps1` → **Ejecutar con PowerShell**. Si prefieres una terminal, abre PowerShell en esa carpeta y escribe:
 
@@ -41,38 +85,38 @@ Cuando se publique, búscalo como «Cheat sheets» en el Workshop de Wallpaper E
 
 4. En Wallpaper Engine, ve a **Instalados** y elige **cheatsheets**.
 
-El instalador no necesita administrador. Localiza Steam por el registro de Windows y por `libraryfolders.vdf`, y solo escribe en `…\steamapps\common\wallpaper_engine\projects\myprojects\cheatsheets\`. Si ya había una instalación, la sustituye. Si Steam está en una ruta poco habitual: `.\instalar.ps1 -SteamPath "D:\Steam"`. También funciona desde una copia de este repositorio (usa la carpeta `cheatsheets/`).
+El instalador no necesita administrador. Localiza Steam por el registro de Windows y por `libraryfolders.vdf`, y solo escribe en `…\steamapps\common\wallpaper_engine\projects\myprojects\cheatsheets\`. Si ya había una instalación, la sustituye. Si Steam está en una ruta poco habitual: `.\instalar.ps1 -SteamPath "D:\Steam"`. También funciona desde una copia de este repositorio: déjalo junto a la carpeta `wallpaper-engine/` y ejecútalo.
 
 ### c) A mano, desde el editor
 
 1. Descarga o clona este repositorio.
 2. Abre Wallpaper Engine y entra en el editor (el botón **Create Wallpaper**).
-3. Arrastra el archivo `cheatsheets/index.html` al botón **Create Wallpaper**.
+3. Arrastra el archivo `wallpaper-engine/index.html` al botón **Create Wallpaper**.
 4. Wallpaper Engine **copia** la carpeta; si después cambias archivos de este repositorio, los cambios no llegan solos a esa copia.
 
-## Usarlo sin Wallpaper Engine
+## Usarlo sin Wallpaper Engine ni Lively
 
 ### a) En el navegador
 
-Abre `cheatsheets/index.html` con doble clic (o arrástralo a una ventana de Chrome o Edge). No hace falta instalar nada.
+Abre `wallpaper-engine/index.html` (o `lively/index.html`, es lo mismo) con doble clic (o arrástralo a una ventana de Chrome o Edge). No hace falta instalar nada.
 
 ### b) En una ventana propia, sin barras
 
 Con Chrome o Edge puedes abrirlo como si fuera una aplicación, sin barra de direcciones ni pestañas:
 
 ```
-chrome --app="file:///C:/RUTA/cheatsheets/index.html"
+chrome --app="file:///C:/RUTA/wallpaper-engine/index.html"
 ```
 
-Cambia `C:/RUTA` por la carpeta donde lo tengas, con barras normales `/`. En Edge se escribe `msedge` en vez de `chrome`. Si Windows no encuentra el comando, usa la ruta completa del programa, por ejemplo `"C:\Program Files\Google\Chrome\Application\chrome.exe" --app="file:///C:/RUTA/cheatsheets/index.html"`.
+Cambia `C:/RUTA` por la carpeta donde lo tengas, con barras normales `/`. En Edge se escribe `msedge` en vez de `chrome`. Si Windows no encuentra el comando, usa la ruta completa del programa, por ejemplo `"C:\Program Files\Google\Chrome\Application\chrome.exe" --app="file:///C:/RUTA/wallpaper-engine/index.html"`.
 
 **Acceso directo en el escritorio:**
 
 1. Clic derecho en el escritorio → **Nuevo** → **Acceso directo**.
-2. En «Ubicación del elemento», pega la línea con la ruta completa de Chrome (o Edge) seguida de `--app="file:///C:/RUTA/cheatsheets/index.html"`.
+2. En «Ubicación del elemento», pega la línea con la ruta completa de Chrome (o Edge) seguida de `--app="file:///C:/RUTA/wallpaper-engine/index.html"`.
 3. Ponle un nombre, por ejemplo «Cheat sheets», y pulsa **Finalizar**.
 
-Fuera de Wallpaper Engine funcionan también la rueda del ratón, el teclado y los comandos propios (ver más abajo).
+Fuera de Wallpaper Engine funcionan también la rueda del ratón, el teclado y los comandos propios (ver más abajo). En Lively, el teclado y los comandos propios funcionan, pero no la rueda.
 
 ## Cómo se maneja dentro de Wallpaper Engine
 
@@ -86,9 +130,9 @@ Dentro de Wallpaper Engine llegan los clics y el arrastre, pero no la rueda del 
   - **Margen inferior** (px): deja libre la barra de tareas.
   - **Pestaña inicial:** la herramienta que se abre al arrancar.
 
-## Comandos propios (solo fuera de Wallpaper Engine)
+## Comandos propios (no en Wallpaper Engine)
 
-Con `index.html` abierto en un navegador puedes añadir tus propios comandos a cada hoja con el botón «+ añadir». Desde el engranaje ⚙ puedes exportarlos a un archivo `.json` e importarlos de nuevo, pegando el texto o eligiendo el archivo. El formato es este:
+Con `index.html` abierto en un navegador, o en Lively, puedes añadir tus propios comandos a cada hoja con el botón «+ añadir». Desde el engranaje ⚙ puedes exportarlos a un archivo `.json` (en Lively se copian al portapapeles, porque no hay descargas) e importarlos de nuevo, pegando el texto o eligiendo el archivo. El formato es este:
 
 ```json
 {
@@ -106,7 +150,7 @@ Con `index.html` abierto en un navegador puedes añadir tus propios comandos a c
 
 ## Privacidad
 
-El tema no se conecta a internet ni envía nada a ningún sitio. Lo que guarda (ajustes, mi chuleta y comandos propios) se queda en el almacenamiento local del equipo: el de Wallpaper Engine, o el del navegador si lo abres en uno.
+El tema no se conecta a internet ni envía nada a ningún sitio. Lo que guarda (ajustes, mi chuleta y comandos propios) se queda en el almacenamiento local del equipo: el de Wallpaper Engine, el de Lively (con la «Caché de disco duro» activada) o el del navegador si lo abres en uno.
 
 ## Adaptarlo con tu agente de IA
 
@@ -115,7 +159,7 @@ El repositorio incluye un `AGENTS.md` que explica al agente cómo está montado 
 1. Clona el repositorio (o descárgalo y descomprímelo).
 2. Abre tu agente de IA (Claude Code, Codex, Gemini, Cursor…) en esa carpeta. Lee `AGENTS.md` solo; Claude Code lo lee a través de `CLAUDE.md`.
 3. Pídele lo que quieras, por ejemplo: «cambia los colores de la pestaña git», «añade una pestaña de Rust» o «añade estos diez comandos a la hoja de Docker».
-4. Abre `cheatsheets/index.html` en el navegador para ver el resultado y, si lo usas en Wallpaper Engine, vuelve a importarlo (el editor copia la carpeta).
+4. Abre `wallpaper-engine/index.html` en el navegador para ver el resultado. Cuando el cambio esté en `wallpaper-engine/`, ejecuta `sincronizar.ps1` para pasarlo a `lively/`. Si lo usas en Wallpaper Engine, vuelve a importarlo (el editor copia la carpeta); en Lively, vuelve a añadir la carpeta `lively/`.
 
 ## Autor
 

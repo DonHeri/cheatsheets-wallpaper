@@ -1,0 +1,42 @@
+{
+  "safeleft": {
+    "type": "slider",
+    "text": "Margen izquierdo (px, iconos del escritorio)",
+    "min": 0,
+    "max": 400,
+    "step": 10,
+    "value": 0
+  },
+  "safebottom": {
+    "type": "slider",
+    "text": "Margen inferior (px, barra de tareas)",
+    "min": 0,
+    "max": 400,
+    "step": 10,
+    "value": 0
+  },
+  "starttab": {
+    "type": "dropdown",
+    "text": "Pestaña inicial",
+    "value": 0,
+    "items": [
+      "Mi chuleta",
+      "VS Code",
+      "Docker",
+      "Compose",
+      "Git",
+      "Terminal Windows (PowerShell)",
+      "Atajos de Windows",
+      "Ubuntu",
+      "Bash",
+      "PostgreSQL",
+      "SQL",
+      "FastAPI",
+      "Python",
+      "JavaScript",
+      "CSS",
+      "HTML",
+      "IA"
+    ]
+  }
+}

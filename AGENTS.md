@@ -1,27 +1,34 @@
-# AGENTS.md — adaptar el tema «cheatsheets» para Wallpaper Engine
+# AGENTS.md — adaptar el tema «cheatsheets» para Wallpaper Engine y Lively
 
-Este repositorio es un fondo de pantalla web (HTML, CSS y JavaScript plano, estilo ES5, sin dependencias ni paso de compilación) para Wallpaper Engine (WE). También se abre en un navegador. Si eres un agente de IA: lee este archivo entero antes de tocar nada. Habla con el usuario en español.
+Este repositorio es un fondo de pantalla web (HTML, CSS y JavaScript plano, estilo ES5, sin dependencias ni paso de compilación) para Wallpaper Engine (WE) y para Lively Wallpaper. También se abre en un navegador. Si eres un agente de IA: lee este archivo entero antes de tocar nada. Habla con el usuario en español.
 
 ## 1. Estructura
 
-Todo el tema está en `cheatsheets/`. Es la carpeta que carga WE.
+El tema vive en dos carpetas con **el mismo código** y un envoltorio distinto cada una:
 
-- `cheatsheets/index.html`: la página. En el `<head>` declara el listener de WE (`window.wallpaperPropertyListener`) y el puente `CS_WP`. En el cuerpo, la ventana, las pestañas, el panel de ajustes (`#cfg`), la ventana de mejoras (`#pop`), el formulario de comandos propios y, al final, los `<script>` de datos y de código. El orden de los `<script>` importa.
-- `cheatsheets/project.json`: manifiesto de WE (`type: web`, `file`, `preview`, título y las tres propiedades que ve el usuario en el panel de WE: `safeleft`, `safebottom` y `starttab`).
-- `cheatsheets/preview.jpg`: imagen de vista previa del wallpaper.
-- `cheatsheets/css/temas.css`: un bloque `[data-tech="<id>"]{...}` por herramienta, solo variables de color (paleta de cada pestaña). Incluye también `mine` (la pestaña «mi chuleta»).
-- `cheatsheets/css/estilos.css`: el resto del estilo (maquetación, panel de ajustes, ventana, CRT...), siempre con las variables de `temas.css`.
-- `cheatsheets/js/i18n/es.js`: todos los textos de la interfaz, por clave (`CS_I18N.t(clave)`). El código no lleva cadenas visibles. Los datos de las hojas no pasan por aquí.
-- `cheatsheets/js/app.js`: la interfaz: pestañas, hoja, ajustes, mejoras, mi chuleta, comandos propios. Define los valores por defecto (`DEFAULTS`) y los valores válidos (`ENUM`). Expone `window.CS_APP`.
-- `cheatsheets/js/fondo.js`: el motor del fondo animado (terminales y código detrás de la ventana). Lee `CS_FONDOS`. Respeta el límite de FPS de WE.
-- `cheatsheets/js/usuario.js`: mi chuleta (`cs-mine`), comandos propios (`cs-own`), exportar e importar `.json`.
-- `cheatsheets/js/arrastre.js`: desplazar la lista pulsando y arrastrando (en WE no llega la rueda).
-- `cheatsheets/js/propiedades.js`: traduce las propiedades de WE (`safeleft`, `safebottom`, `starttab`) a `CS_APP.aplicar(clave, valor)`.
-- `cheatsheets/datos/<id>.js`: la hoja de una herramienta (comandos). Una por pestaña.
-- `cheatsheets/datos/orden.js`: lista y orden de las pestañas (`window.CS_ORDEN`).
-- `cheatsheets/datos/iconos.js`: iconos SVG (solo el interior de un `<svg viewBox="0 0 16 16">`), por id (`window.CS_ICONOS`).
-- `cheatsheets/datos/fondos/<id>.js`: escenas del fondo animado de cada herramienta (`window.CS_FONDOS`). `mine.js` es el de «mi chuleta».
-- `instalar.ps1` (raíz): copia el tema a la carpeta de proyectos de WE (versión de Steam). `capturas/`: imágenes del README.
+- `wallpaper-engine/`: el tema más `project.json` (el manifiesto de WE). Es la carpeta que carga WE. **Es la fuente: se edita aquí.**
+- `lively/`: una copia del mismo código (sin `project.json`) más `LivelyInfo.json` (manifiesto de Lively: título, `FileName`, `Arguments: "--pause-event true"`) y `LivelyProperties.json` (las tres propiedades en formato Lively). Es la carpeta que carga Lively.
+
+**Qué es común y qué es envoltorio.** Común: todo lo demás (`index.html`, `css/`, `js/`, `datos/`, `preview.jpg`, `LICENSE`). Envoltorio: `project.json` (solo en `wallpaper-engine/`) y `LivelyInfo.json` + `LivelyProperties.json` (solo en `lively/`). Tras cambiar algo común en `wallpaper-engine/`, ejecuta `sincronizar.ps1` (en la raíz): copia el código común a `lively/` y no toca los envoltorios. Nunca edites el código común en `lively/` a mano: se pisaría. Si cambias las propiedades o la lista de pestañas, cámbialo a la vez en `project.json` y en `LivelyProperties.json` (mismo orden en `starttab`) y en `CS_WP.pestanas` de `index.html`.
+
+Las rutas de abajo se dan relativas a `wallpaper-engine/` (en `lively/` son las mismas).
+
+- `index.html`: la página. En el `<head>` declara el listener de WE (`window.wallpaperPropertyListener`), los de Lively (`livelyPropertyListener` y `livelyWallpaperPlaybackChanged`) y el puente `CS_WP`. En el cuerpo, la ventana, las pestañas, el panel de ajustes (`#cfg`), la ventana de mejoras (`#pop`), el formulario de comandos propios y, al final, los `<script>` de datos y de código. El orden de los `<script>` importa.
+- `project.json` (solo en `wallpaper-engine/`): manifiesto de WE (`type: web`, `file`, `preview`, título y las tres propiedades que ve el usuario en el panel de WE: `safeleft`, `safebottom` y `starttab`). En `lively/`, su equivalente es `LivelyProperties.json`.
+- `preview.jpg`: imagen de vista previa del wallpaper.
+- `css/temas.css`: un bloque `[data-tech="<id>"]{...}` por herramienta, solo variables de color (paleta de cada pestaña). Incluye también `mine` (la pestaña «mi chuleta»).
+- `css/estilos.css`: el resto del estilo (maquetación, panel de ajustes, ventana, CRT...), siempre con las variables de `temas.css`.
+- `js/i18n/es.js`: todos los textos de la interfaz, por clave (`CS_I18N.t(clave)`). El código no lleva cadenas visibles. Los datos de las hojas no pasan por aquí.
+- `js/app.js`: la interfaz: pestañas, hoja, ajustes, mejoras, mi chuleta, comandos propios. Define los valores por defecto (`DEFAULTS`) y los valores válidos (`ENUM`). Expone `window.CS_APP`.
+- `js/fondo.js`: el motor del fondo animado (terminales y código detrás de la ventana). Lee `CS_FONDOS`. Respeta el límite de FPS de WE.
+- `js/usuario.js`: mi chuleta (`cs-mine`), comandos propios (`cs-own`), exportar e importar `.json`.
+- `js/arrastre.js`: desplazar la lista pulsando y arrastrando (en WE no llega la rueda).
+- `js/propiedades.js`: traduce las propiedades de WE (`safeleft`, `safebottom`, `starttab`) a `CS_APP.aplicar(clave, valor)`.
+- `datos/<id>.js`: la hoja de una herramienta (comandos). Una por pestaña.
+- `datos/orden.js`: lista y orden de las pestañas (`window.CS_ORDEN`).
+- `datos/iconos.js`: iconos SVG (solo el interior de un `<svg viewBox="0 0 16 16">`), por id (`window.CS_ICONOS`).
+- `datos/fondos/<id>.js`: escenas del fondo animado de cada herramienta (`window.CS_FONDOS`). `mine.js` es el de «mi chuleta».
+- `instalar.ps1` (raíz): copia `wallpaper-engine/` a la carpeta de proyectos de WE (versión de Steam). `sincronizar.ps1` (raíz): pasa el código común a `lively/`. `capturas/`: imágenes del README.
 
 ## 2. Formato de los datos
 
@@ -62,7 +69,7 @@ Todo el tema está en `cheatsheets/`. Es la carpeta que carga WE.
 3. Añade el icono en `datos/iconos.js` con la clave `rust`.
 4. En `index.html` añade `<script src="datos/rust.js"></script>` junto a los otros archivos de datos (antes de los fondos y del código).
 5. En `css/temas.css` añade un bloque `[data-tech="rust"]{...}` copiando uno existente y cambiando colores (contraste 7:1).
-6. En `project.json`, en `starttab`, añade `{ "label": "Rust", "value": "rust" }` a `options`, para poder elegirla como pestaña inicial.
+6. En `project.json`, en `starttab`, añade `{ "label": "Rust", "value": "rust" }` a `options`, para poder elegirla como pestaña inicial. Haz lo mismo en el mismo orden en `items` de `starttab` de `LivelyProperties.json` (solo la etiqueta) y en `CS_WP.pestanas` de `index.html`; si no, Lively abrirá otra pestaña.
 7. Opcional: `datos/fondos/rust.js` y su `<script>` en `index.html`, copiando uno parecido.
 Quitar una pestaña es hacer lo mismo al revés. Renombrarla: cambia `slug` o `name` en su hoja; si cambias el `id`, cámbialo en todos los sitios de arriba y en el nombre del archivo.
 
@@ -79,14 +86,16 @@ Quitar una pestaña es hacer lo mismo al revés. Renombrarla: cambia `slug` o `n
 - Las propiedades de tipo `file` de WE no admiten `.json` (no se puede leer un `.json` desde el selector). No dependas de ellas.
 - `localStorage` persiste (ajustes `cs-opts`, mi chuleta `cs-mine`, comandos propios `cs-own`). Todo acceso va en `try/catch`.
 - Mantén el estilo ES5 (`var`, funciones normales) y no añadas dependencias ni paso de compilación.
+- **Lively** (`livelyPropertyListener(nombre, valor)` y `livelyWallpaperPlaybackChanged(datos)`, globales en el `<head>`): llama al primero al cargar con cada propiedad y al cambiarla (slider = número, desplegable = índice desde 0, en el orden de `LivelyProperties.json`). Se traduce al mismo formato que WE y sigue el mismo camino (`CS_WP.hooks.user`), pero **sin marcar `enWE`**: en Lively, con «Entrada: Teclado», sí llegan ratón y teclado, así que los comandos propios siguen visibles. La rueda no llega (el arrastre sirve). No hay descargas: exportar copia el JSON al portapapeles (`CS_WP.enLively`). `localStorage` solo persiste si el usuario activa «Caché de disco duro» en Lively. La pausa llega por `--pause-event true` (campo `Arguments` de `LivelyInfo.json`); `datos` puede ser un objeto o un string JSON con `IsPaused`.
 - WE solo manda tres propiedades; el resto de ajustes se hacen con el engranaje ⚙ de la página. Si añades una propiedad a `project.json`, recibe su valor en `js/propiedades.js`.
 
 ## 5. Cómo comprobar un cambio
 
-1. Abre `cheatsheets/index.html` en el navegador. Cada pestaña se abre con `index.html#git`, `#docker`, etc.
-2. Con `index.html?prueba=1` la página cuenta los errores de script y de carga en `<body data-errores="N">`. Tiene que ser `0` (míralo en la consola del navegador o en las herramientas de desarrollo). Con `?prueba=1&enwe=1` se comporta como dentro de WE.
+1. Abre `index.html` en el navegador. Cada pestaña se abre con `index.html#git`, `#docker`, etc.
+2. Con `index.html?prueba=1` la página cuenta los errores de script y de carga en `<body data-errores="N">`. Tiene que ser `0` (míralo en la consola del navegador o en las herramientas de desarrollo). Con `?prueba=1&enwe=1` se comporta como dentro de WE, y con `?prueba=1&lively=1` llama a los oyentes de Lively como lo haría Lively y vuelca el resultado en `<body data-lively-*>`.
 3. Mira la pestaña que hayas tocado y comprueba que se lee y que nada se corta.
-4. En WE, el editor **copia** la carpeta al importarla: vuelve a importar `cheatsheets/index.html` (o ejecuta `instalar.ps1`) para ver el cambio; modificar el repositorio no actualiza la copia.
+4. Si cambiaste código común en `wallpaper-engine/`, ejecuta `sincronizar.ps1` para pasarlo a `lively/`.
+5. En WE, el editor **copia** la carpeta al importarla: vuelve a importar `index.html` (o ejecuta `instalar.ps1`) para ver el cambio; modificar el repositorio no actualiza la copia. En Lively, vuelve a añadir la carpeta `lively/`.
 
 ## 6. Los datos se editan aquí
 

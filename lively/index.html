@@ -9,7 +9,7 @@
 <script>
 /* Listener de Wallpaper Engine: va global, fuera de cualquier evento, o se pierde la primera llamada.
  * CS_WP es el puente con el resto: propiedades.js rellena hooks.user, fondo.js hooks.pause, app.js hooks.enWE. */
-window.CS_WP = { fps: 24, paused: false, hooks: {}, enWE: false, pendientes: [] };
+window.CS_WP = { fps: 24, paused: false, hooks: {}, enWE: false, enLively: false, pendientes: [] };
 window.wallpaperPropertyListener = {
   applyGeneralProperties: function (p) { if (p && typeof p.fps !== 'undefined') CS_WP.fps = +p.fps || 0; },
   applyUserProperties: function (p) {
@@ -18,6 +18,29 @@ window.wallpaperPropertyListener = {
     if (CS_WP.hooks.user) CS_WP.hooks.user(p); else CS_WP.pendientes.push(p);
   },
   setPaused: function (x) { CS_WP.paused = !!x; if (CS_WP.hooks.pause) CS_WP.hooks.pause(); }
+};
+/* Oyentes de Lively Wallpaper: globales, como el de WE. Lively llama a livelyPropertyListener(nombre, valor) al cargar con cada
+ * propiedad y al cambiarla; el desplegable llega como indice desde 0 (mismo orden que LivelyProperties.json y que starttab de project.json).
+ * Se traduce al formato de WE ({clave: {value}}) y sigue el mismo camino que applyUserProperties, pero sin marcar enWE:
+ * en Lively si llega el teclado, asi que los comandos propios siguen visibles. */
+CS_WP.pestanas = ['mine', 'vscode', 'docker', 'compose', 'git', 'pwsh', 'win', 'ubuntu', 'bash', 'postgres', 'sql', 'fastapi', 'python', 'js', 'css', 'html', 'ia'];
+window.livelyPropertyListener = function (nombre, valor) {
+  CS_WP.enLively = true;
+  var p = {};
+  if (nombre === 'starttab') {
+    var i = Math.round(+valor);
+    if (isNaN(i) || i < 0 || i >= CS_WP.pestanas.length) return;
+    p.starttab = { value: CS_WP.pestanas[i] };
+  } else if (nombre === 'safeleft' || nombre === 'safebottom') {
+    p[nombre] = { value: +valor };
+  } else return;
+  if (CS_WP.hooks.user) CS_WP.hooks.user(p); else CS_WP.pendientes.push(p);
+};
+window.livelyWallpaperPlaybackChanged = function (datos) {
+  try { if (typeof datos === 'string') datos = JSON.parse(datos); } catch (e) { return; }
+  if (!datos || typeof datos !== 'object') return;
+  CS_WP.paused = !!(datos.IsPaused || datos.isPaused);
+  if (CS_WP.hooks.pause) CS_WP.hooks.pause();
 };
 /* Modo de prueba (?prueba=1): cuenta errores de script y de carga de recursos desde el primer momento;
  * app.js los vuelca en <body data-errores>. */

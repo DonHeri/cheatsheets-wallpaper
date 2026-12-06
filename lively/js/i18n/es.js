@@ -64,6 +64,7 @@ var T = {
   'toast.guardado': 'guardado',
   'toast.borrado': 'borrado',
   'toast.exportado': 'exportado',
+  'toast.exportadoPortapapeles': 'copiado: pégalo en un archivo .json',
   'toast.importado': '{n} nuevos, {r} repetidos',
   'toast.importadoInv': '{n} nuevos, {r} repetidos, {i} descartados',
   'import.error.json': 'importar: no es un JSON válido',

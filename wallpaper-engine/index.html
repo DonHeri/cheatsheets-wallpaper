@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>cheatsheets</title>
+<link rel="stylesheet" href="css/temas.css">
+<link rel="stylesheet" href="css/estilos.css">
+<script>
+/* Listener de Wallpaper Engine: va global, fuera de cualquier evento, o se pierde la primera llamada.
+ * CS_WP es el puente con el resto: propiedades.js rellena hooks.user, fondo.js hooks.pause, app.js hooks.enWE. */
+window.CS_WP = { fps: 24, paused: false, hooks: {}, enWE: false, enLively: false, pendientes: [] };
+window.wallpaperPropertyListener = {
+  applyGeneralProperties: function (p) { if (p && typeof p.fps !== 'undefined') CS_WP.fps = +p.fps || 0; },
+  applyUserProperties: function (p) {
+    CS_WP.enWE = true;
+    if (CS_WP.hooks.enWE) CS_WP.hooks.enWE();
+    if (CS_WP.hooks.user) CS_WP.hooks.user(p); else CS_WP.pendientes.push(p);
+  },
+  setPaused: function (x) { CS_WP.paused = !!x; if (CS_WP.hooks.pause) CS_WP.hooks.pause(); }
+};
+/* Oyentes de Lively Wallpaper: globales, como el de WE. Lively llama a livelyPropertyListener(nombre, valor) al cargar con cada
+ * propiedad y al cambiarla; el desplegable llega como indice desde 0 (mismo orden que LivelyProperties.json y que starttab de project.json).
+ * Se traduce al formato de WE ({clave: {value}}) y sigue el mismo camino que applyUserProperties, pero sin marcar enWE:
+ * en Lively si llega el teclado, asi que los comandos propios siguen visibles. */
+CS_WP.pestanas = ['mine', 'vscode', 'docker', 'compose', 'git', 'pwsh', 'win', 'ubuntu', 'bash', 'postgres', 'sql', 'fastapi', 'python', 'js', 'css', 'html', 'ia'];
+window.livelyPropertyListener = function (nombre, valor) {
+  CS_WP.enLively = true;
+  var p = {};
+  if (nombre === 'starttab') {
+    var i = Math.round(+valor);
+    if (isNaN(i) || i < 0 || i >= CS_WP.pestanas.length) return;
+    p.starttab = { value: CS_WP.pestanas[i] };
+  } else if (nombre === 'safeleft' || nombre === 'safebottom') {
+    p[nombre] = { value: +valor };
+  } else return;
+  if (CS_WP.hooks.user) CS_WP.hooks.user(p); else CS_WP.pendientes.push(p);
+};
+window.livelyWallpaperPlaybackChanged = function (datos) {
+  try { if (typeof datos === 'string') datos = JSON.parse(datos); } catch (e) { return; }
+  if (!datos || typeof datos !== 'object') return;
+  CS_WP.paused = !!(datos.IsPaused || datos.isPaused);
+  if (CS_WP.hooks.pause) CS_WP.hooks.pause();
+};
+/* Modo de prueba (?prueba=1): cuenta errores de script y de carga de recursos desde el primer momento;
+ * app.js los vuelca en <body data-errores>. */
+CS_WP.errores = 0;
+if (/[?&]prueba=1(&|$)/.test(location.search)) {
+  window.addEventListener('error', function () { CS_WP.errores++; if (CS_WP.hooks.errores) CS_WP.hooks.errores(); }, true);
+  window.addEventListener('unhandledrejection', function () { CS_WP.errores++; if (CS_WP.hooks.errores) CS_WP.hooks.errores(); });
+}
+</script>
+</head>
+<body>
+<div id="stage" data-tech="vscode" class="sp1">
+  <div id="bg"></div>
+  <div class="win" id="win">
+    <div class="tl"><span class="ttl" id="ttl"></span><span class="wc" aria-hidden="true"><span>&#8212;</span><span>&#9633;</span><span>&#10005;</span></span></div>
+    <nav class="tabs" id="tabs" role="tablist" data-i18n-aria="ui.herramientas"></nav>
+    <header class="hd">
+      <span class="hi" id="hicon"></span>
+      <div class="hn"><h1 id="hname"></h1><p id="htag"></p></div>
+      <div class="feat" id="feat" hidden><span class="fl" data-i18n="feat.label"></span><span class="fc" id="featc"></span><span class="fd" id="featd"></span></div>
+      <button class="addb nown" id="b-add" aria-expanded="false" data-i18n="add.btn" data-i18n-title="add.title"></button>
+    </header>
+    <div class="snote aviso" id="aviso" hidden></div>
+    <div class="subs" id="subs" role="tablist" data-i18n-aria="ui.subpestanas" hidden></div>
+    <div class="bw"><div class="body" id="body"></div><div class="cb" id="cb"></div></div>
+    <footer class="st">
+      <div class="st1"><div class="segs" id="segs"></div><div class="rt"><span class="clock"></span><button class="gear" id="b-cfg" aria-expanded="false" data-i18n-aria="cfg.ajustes" data-i18n-title="cfg.ajustes"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="2.4"/><path d="M8 1.5v2.2M8 12.3v2.2M1.5 8h2.2M12.3 8h2.2M3.4 3.4l1.5 1.5M11.1 11.1l1.5 1.5M12.6 3.4l-1.5 1.5M4.9 11.1l-1.5 1.5"/></svg></button></div></div>
+    </footer>
+    <button class="gear gfloat" id="b-cfgf" data-i18n-aria="cfg.ajustes" data-i18n-title="cfg.ajustesOculta"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="2.4"/><path d="M8 1.5v2.2M8 12.3v2.2M1.5 8h2.2M12.3 8h2.2M3.4 3.4l1.5 1.5M11.1 11.1l1.5 1.5M12.6 3.4l-1.5 1.5M4.9 11.1l-1.5 1.5"/></svg></button>
+    <div class="cfg" id="cfg" hidden>
+      <h2 data-i18n="cfg.vista"></h2>
+      <div class="cg"><span class="gl" data-i18n="cfg.modo"></span><button class="sg" data-g="mode" data-v="win" data-i18n="cfg.modo.win"></button><button class="sg" data-g="mode" data-v="wide" data-i18n="cfg.modo.wide"></button><button class="sg" data-g="mode" data-v="imm" data-i18n="cfg.modo.imm"></button></div>
+      <div class="cg"><span class="gl" data-i18n="cfg.texto"></span><button class="sg" id="t-dec" data-i18n="cfg.texto.menos" data-i18n-aria="cfg.texto.menosAria"></button><span class="tv-val" id="t-val">100%</span><button class="sg" id="t-inc" data-i18n="cfg.texto.mas" data-i18n-aria="cfg.texto.masAria"></button></div>
+      <div class="cg"><span class="gl" data-i18n="cfg.interlineado"></span><button class="sg" data-g="linespacing" data-v="tight" data-i18n="cfg.interlineado.tight"></button><button class="sg" data-g="linespacing" data-v="normal" data-i18n="cfg.interlineado.normal"></button><button class="sg" data-g="linespacing" data-v="loose" data-i18n="cfg.interlineado.loose"></button></div>
+      <h2 data-i18n="cfg.fondo"></h2>
+      <div class="cg"><span class="gl" data-i18n="cfg.intensidad"></span><button class="sg" data-g="bgintensity" data-v="off" data-i18n="cfg.intensidad.off"></button><button class="sg" data-g="bgintensity" data-v="low" data-i18n="cfg.intensidad.low"></button><button class="sg" data-g="bgintensity" data-v="med" data-i18n="cfg.intensidad.med"></button><button class="sg" data-g="bgintensity" data-v="high" data-i18n="cfg.intensidad.high"></button></div>
+      <div class="cg"><span class="gl" data-i18n="cfg.velocidad"></span><button class="sg" data-g="bgspeed" data-v="slow" data-i18n="cfg.velocidad.slow"></button><button class="sg" data-g="bgspeed" data-v="normal" data-i18n="cfg.velocidad.normal"></button><button class="sg" data-g="bgspeed" data-v="fast" data-i18n="cfg.velocidad.fast"></button></div>
+      <div class="cg"><span class="gl" data-i18n="cfg.crt"></span><button class="sg" id="b-crt" aria-pressed="false" data-i18n="cfg.crt"></button></div>
+      <h2 data-i18n="cfg.otros"></h2>
+      <div class="cg"><span class="gl" data-i18n="cfg.margenes"></span><button class="sg" id="b-guides" aria-pressed="false" data-i18n="cfg.margenes"></button></div>
+      <div class="cg only-vs"><span class="gl" data-i18n="cfg.vscode"></span><button class="sg" data-g="vscodebar" data-v="blue" data-i18n="cfg.vscode.blue"></button><button class="sg" data-g="vscodebar" data-v="gray" data-i18n="cfg.vscode.gray"></button></div>
+      <div class="cg"><span class="gl" data-i18n="cfg.misComandos"></span><button class="sg" id="b-exp" data-i18n="cfg.exportar"></button><button class="sg nown" id="b-imp" data-i18n="cfg.importar"></button></div>
+      <div class="cg"><span class="gl" data-i18n="cfg.mejoras"></span><button class="sg" id="b-mej" aria-pressed="false" data-i18n="cfg.mejoras.abrir"></button></div>
+      <label class="cg ck"><input type="checkbox" id="bar-hide"><span><span data-i18n="cfg.ocultarBarra"></span> <i data-i18n="cfg.ocultarBarra.d"></i></span></label>
+      <div class="firma" data-i18n="cfg.firma"></div>
+    </div>
+    <div class="own" id="own" hidden>
+      <h2 id="o-t"></h2>
+      <label class="of"><span data-i18n="own.comando"></span><input id="o-c" type="text" maxlength="160" autocomplete="off" spellcheck="false"></label>
+      <label class="of"><span data-i18n="own.queHace"></span><input id="o-d" type="text" maxlength="200" autocomplete="off"></label>
+      <label class="of"><span data-i18n="own.categoria"></span><select id="o-cat"></select></label>
+      <label class="of"><span data-i18n="own.riesgo"></span><select id="o-r"><option value="s" data-i18n="risk.s"></option><option value="a" data-i18n="risk.a"></option><option value="p" data-i18n="risk.p"></option></select></label>
+      <div class="ob"><button class="sg" id="o-save" data-i18n="own.guardar"></button><button class="sg" id="o-cancel" data-i18n="own.cancelar"></button></div>
+    </div>
+    <div class="own" id="datos" hidden>
+      <h2 id="d-t"></h2>
+      <textarea class="nown" id="d-txt" spellcheck="false" autocomplete="off"></textarea>
+      <div class="ob"><button class="sg nown" id="d-file" data-i18n="datos.elegirArchivo"></button><button class="sg nown" id="d-go" data-i18n="datos.importar"></button><button class="sg" id="d-close" data-i18n="datos.cerrar"></button></div>
+      <input type="file" id="o-file" accept=".json,application/json" hidden>
+    </div>
+    <div class="pop" id="pop" hidden>
+      <h2 data-i18n="cfg.mejoras"></h2>
+      <label class="op"><input type="checkbox" data-opt="react"><span><b data-i18n="opt.react"></b><i data-i18n="opt.react.d"></i></span></label>
+      <label class="op"><input type="checkbox" data-opt="copy"><span><b data-i18n="opt.copy"></b><i data-i18n="opt.copy.d"></i></span></label>
+      <label class="op"><input type="checkbox" data-opt="feat"><span><b data-i18n="opt.feat"></b><i data-i18n="opt.feat.d"></i></span></label>
+      <label class="op"><input type="checkbox" data-opt="typing"><span><b data-i18n="opt.typing"></b><i data-i18n="opt.typing.d"></i></span></label>
+      <label class="op"><input type="checkbox" data-opt="rotate"><span><b data-i18n="opt.rotate"></b><i data-i18n="opt.rotate.d"></i></span></label>
+      <label class="op"><input type="checkbox" data-opt="focus"><span><b data-i18n="opt.focus"></b><i data-i18n="opt.focus.d"></i></span></label>
+      <label class="op"><input type="checkbox" data-opt="mine"><span><b data-i18n="opt.mine"></b><i data-i18n="opt.mine.d"></i></span></label>
+      <label class="op nown" id="opt-own"><input type="checkbox" data-opt="own"><span><b data-i18n="opt.own"></b><i data-i18n="opt.own.d"></i></span></label>
+      <h2 data-i18n="cfg.pestanasVisibles"></h2>
+      <div class="tv" id="tv"></div>
+    </div>
+    <div class="toast" id="toast" data-i18n="toast.copiado"></div>
+  </div>
+  <div class="guides" aria-hidden="true"><div class="g-left" data-i18n="guides.izq"></div><div class="g-bottom" data-i18n="guides.abajo"></div></div>
+  <div class="crt" aria-hidden="true"></div>
+</div>
+<script src="js/i18n/es.js"></script>
+<script src="datos/iconos.js"></script>
+<script src="datos/orden.js"></script>
+<script src="datos/vscode.js"></script>
+<script src="datos/docker.js"></script>
+<script src="datos/compose.js"></script>
+<script src="datos/git.js"></script>
+<script src="datos/pwsh.js"></script>
+<script src="datos/win.js"></script>
+<script src="datos/ubuntu.js"></script>
+<script src="datos/bash.js"></script>
+<script src="datos/postgres.js"></script>
+<script src="datos/sql.js"></script>
+<script src="datos/fastapi.js"></script>
+<script src="datos/python.js"></script>
+<script src="datos/js.js"></script>
+<script src="datos/css.js"></script>
+<script src="datos/html.js"></script>
+<script src="datos/ia.js"></script>
+<script src="datos/fondos/vscode.js"></script>
+<script src="datos/fondos/docker.js"></script>
+<script src="datos/fondos/compose.js"></script>
+<script src="datos/fondos/git.js"></script>
+<script src="datos/fondos/pwsh.js"></script>
+<script src="datos/fondos/win.js"></script>
+<script src="datos/fondos/ubuntu.js"></script>
+<script src="datos/fondos/bash.js"></script>
+<script src="datos/fondos/postgres.js"></script>
+<script src="datos/fondos/sql.js"></script>
+<script src="datos/fondos/fastapi.js"></script>
+<script src="datos/fondos/python.js"></script>
+<script src="datos/fondos/js.js"></script>
+<script src="datos/fondos/css.js"></script>
+<script src="datos/fondos/html.js"></script>
+<script src="datos/fondos/ia.js"></script>
+<script src="datos/fondos/mine.js"></script>
+<script src="js/fondo.js"></script>
+<script src="js/usuario.js"></script>
+<script src="js/arrastre.js"></script>
+<script src="js/app.js"></script>
+<script src="js/propiedades.js"></script>
+</body>
+</html>
