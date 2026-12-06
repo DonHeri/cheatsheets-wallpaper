@@ -95,7 +95,7 @@ Quitar una pestaña es hacer lo mismo al revés. Renombrarla: cambia `slug` o `n
 2. Con `index.html?prueba=1` la página cuenta los errores de script y de carga en `<body data-errores="N">`. Tiene que ser `0` (míralo en la consola del navegador o en las herramientas de desarrollo). Con `?prueba=1&enwe=1` se comporta como dentro de WE, y con `?prueba=1&lively=1` llama a los oyentes de Lively como lo haría Lively y vuelca el resultado en `<body data-lively-*>`.
 3. Mira la pestaña que hayas tocado y comprueba que se lee y que nada se corta.
 4. Si cambiaste código común en `wallpaper-engine/`, ejecuta `sincronizar.ps1` para pasarlo a `lively/`.
-5. En WE, el editor **copia** la carpeta al importarla: vuelve a importar `index.html` (o ejecuta `instalar.ps1`) para ver el cambio; modificar el repositorio no actualiza la copia. En Lively, vuelve a añadir la carpeta `lively/`.
+5. En WE, el editor **copia** la carpeta al importarla: vuelve a importar `index.html` (o ejecuta `instalar.ps1`) para ver el cambio; modificar el repositorio no actualiza la copia. En Lively, vuelve a comprimir el contenido de `lively/` (no la carpeta) y arrastra el zip a Lively.
 
 ## 6. Los datos se editan aquí
 

@@ -68,7 +68,7 @@ Para comprobarlo: cambia algo en el ⚙, cierra y abre Lively, y mira que sigue 
 
 ### Cómo se maneja en Lively
 
-- **Clic** para cambiar de pestaña, abrir categorías, copiar un comando o marcar una estrella. Con el teclado puedes escribir y pegar, así que **los comandos propios sí funcionan** (botón «+ añadir», importar pegando el texto).
+- **Clic** para cambiar de pestaña, copiar un comando o marcar una estrella. Con el teclado puedes escribir y pegar, así que **los comandos propios sí funcionan** (botón «+ añadir», importar pegando el texto).
 - **La rueda del ratón no llega**: para desplazar la lista, pulsa y arrastra en vertical sobre ella, o usa la barra lateral.
 - **Las descargas no funcionan en Lively**, así que «exportar» copia el texto al portapapeles y avisa («copiado: pégalo en un archivo .json»). Pégalo en un archivo nuevo y guárdalo con extensión `.json`. Si el portapapeles falla, el texto aparece en un cuadro para copiarlo a mano.
 - **Propiedades** (en Lively, desde las opciones de personalización del fondo en tu biblioteca): margen izquierdo, margen inferior y pestaña inicial, que se cambian en vivo.
@@ -92,9 +92,9 @@ Cuando se publique, búscalo como «Cheat sheets» en el Workshop de Wallpaper E
    powershell -ExecutionPolicy Bypass -File .\instalar.ps1
    ```
 
-4. En Wallpaper Engine, ve a **Instalados** y elige **cheatsheets**.
+4. En Wallpaper Engine, ve a **Instalados** y elige **Cheat sheets**.
 
-El instalador no necesita administrador. Localiza Steam por el registro de Windows y por `libraryfolders.vdf`, y solo escribe en `…\steamapps\common\wallpaper_engine\projects\myprojects\cheatsheets\`. Si ya había una instalación, la sustituye. Si Steam está en una ruta poco habitual: `.\instalar.ps1 -SteamPath "D:\Steam"`. También funciona desde una copia de este repositorio: déjalo junto a la carpeta `wallpaper-engine/` y ejecútalo.
+El instalador no necesita administrador. Localiza Steam por el registro de Windows y por `libraryfolders.vdf`, y solo escribe en `…\steamapps\common\wallpaper_engine\projects\myprojects\cheatsheets\` (y en una carpeta temporal que borra al acabar). Si ya había una instalación, la sustituye. Si la ventana se cierra antes de que leas un error, ejecútalo desde una ventana de PowerShell abierta, con el comando de arriba. Si Steam está en una ruta poco habitual: `.\instalar.ps1 -SteamPath "D:\Steam"`. También funciona desde una copia de este repositorio: déjalo junto a la carpeta `wallpaper-engine/` y ejecútalo.
 
 ### c) A mano, desde el editor
 
@@ -131,7 +131,7 @@ Fuera de Wallpaper Engine funcionan también la rueda del ratón, el teclado y l
 
 Dentro de Wallpaper Engine llegan los clics y el arrastre, pero no la rueda del ratón ni el teclado. Por eso:
 
-- **Clic** para cambiar de pestaña, abrir categorías, copiar un comando o marcar una estrella.
+- **Clic** para cambiar de pestaña, copiar un comando o marcar una estrella.
 - **Arrastrar** pulsando y moviendo en vertical sobre la lista para desplazarla (o usar la barra lateral).
 - **El engranaje ⚙** controla todos los ajustes y los guarda.
 - **El panel de Wallpaper Engine** solo ofrece tres propiedades, que se cambian en vivo:
@@ -168,7 +168,7 @@ El repositorio incluye un `AGENTS.md` que explica al agente cómo está montado 
 1. Clona el repositorio (o descárgalo y descomprímelo).
 2. Abre tu agente de IA (Claude Code, Codex, Gemini, Cursor…) en esa carpeta. Lee `AGENTS.md` solo; Claude Code lo lee a través de `CLAUDE.md`.
 3. Pídele lo que quieras, por ejemplo: «cambia los colores de la pestaña git», «añade una pestaña de Rust» o «añade estos diez comandos a la hoja de Docker».
-4. Abre `wallpaper-engine/index.html` en el navegador para ver el resultado. Cuando el cambio esté en `wallpaper-engine/`, ejecuta `sincronizar.ps1` para pasarlo a `lively/`. Si lo usas en Wallpaper Engine, vuelve a importarlo (el editor copia la carpeta); en Lively, vuelve a añadir la carpeta `lively/`.
+4. Abre `wallpaper-engine/index.html` en el navegador para ver el resultado. Cuando el cambio esté en `wallpaper-engine/`, ejecuta `sincronizar.ps1` para pasarlo a `lively/`. Si lo usas en Wallpaper Engine, vuelve a importarlo (el editor copia la carpeta); en Lively, vuelve a comprimir el contenido de `lively/` (no la carpeta) y arrastra el zip a Lively.
 
 ## Autor
 

@@ -4,7 +4,8 @@
 .DESCRIPTION
   Localiza Steam y la biblioteca que tiene Wallpaper Engine, y copia el tema a
   <biblioteca>\steamapps\common\wallpaper_engine\projects\myprojects\cheatsheets\.
-  No necesita administrador y no toca nada fuera de esa carpeta.
+  No necesita administrador y no toca nada fuera de esa carpeta (salvo una carpeta
+  temporal en %TEMP% que borra al acabar).
 .PARAMETER Zip
   Zip del tema para Wallpaper Engine. Sin el, usa la carpeta del tema junto al script (project.json, temas\cheatsheets o wallpaper-engine) o el zip de la misma carpeta.
 .PARAMETER SteamPath
@@ -121,5 +122,5 @@ foreach ($nombre in @('project.json', 'index.html', 'preview.jpg', 'LICENSE', 'c
 if ($temporal) { Remove-Item $temporal -Recurse -Force -ErrorAction SilentlyContinue }
 
 Write-Host "Instalado en $destino" -ForegroundColor Green
-Write-Host "Para usarlo: abre Wallpaper Engine -> Instalados -> cheatsheets."
+Write-Host "Para usarlo: abre Wallpaper Engine -> Instalados -> Cheat sheets."
 exit 0

@@ -74,7 +74,7 @@ var T = {
   'import.error.version': 'importar: versión de archivo no admitida',
   'import.error.herramienta': 'importar: hay una herramienta desconocida',
   'import.error.lectura': 'importar: no se pudo leer el archivo',
-  'datos.titulo.exp': 'mis comandos · copia este texto (Ctrl+C) o usa el archivo descargado',
+  'datos.titulo.exp': 'mis comandos · copia este texto (Ctrl+C) y guárdalo en un archivo .json',
   'datos.titulo.imp': 'importar comandos · elige un archivo o pega su contenido',
   'datos.titulo.copy': 'no se pudo copiar solo · copia a mano con Ctrl+C',
   'datos.elegirArchivo': 'elegir archivo',

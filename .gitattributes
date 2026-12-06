@@ -1,5 +1,7 @@
 * text=auto
-cheatsheets/datos/** text eol=lf
-cheatsheets/css/temas.css text eol=lf
+wallpaper-engine/datos/** text eol=lf
+wallpaper-engine/css/temas.css text eol=lf
+lively/datos/** text eol=lf
+lively/css/temas.css text eol=lf
 *.jpg binary
 *.ps1 text eol=crlf
