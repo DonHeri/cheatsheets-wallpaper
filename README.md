@@ -1,6 +1,6 @@
 # Cheat sheets para Wallpaper Engine y Lively
 
-Un fondo de pantalla animado que muestra chuletas de comandos en español, con un tema de color distinto por herramienta: VS Code, Docker, Compose, Git, PowerShell, atajos de Windows, Ubuntu, Bash, PostgreSQL, SQL, FastAPI, Python, JavaScript, CSS, HTML e IA. Funciona sin internet con **Wallpaper Engine** o con **Lively Wallpaper**, y también se puede abrir como una página normal en el navegador.
+Un fondo de pantalla animado que muestra chuletas de comandos en español, con un tema de color distinto por herramienta: VS Code, Docker, Compose, Git, PowerShell, atajos de Windows, Ubuntu, Bash, PostgreSQL, SQL, FastAPI, Python, JavaScript, CSS, HTML e IA. Funciona sin internet con **Wallpaper Engine** o con **Lively Wallpaper**, y también se puede abrir como una página normal en el navegador. En macOS funciona como fondo con **Plash** (ver «Instalar en macOS»).
 
 ![Vista principal con la pestaña de Git](capturas/1-principal.jpg)
 
@@ -8,14 +8,14 @@ Un fondo de pantalla animado que muestra chuletas de comandos en español, con u
 
 Elige el programa que ya tengas o el que prefieras: el tema es el mismo y hay una carpeta para cada uno.
 
-|                                     | Lively Wallpaper                   | Wallpaper Engine                                 |
-| ----------------------------------- | ---------------------------------- | ------------------------------------------------ |
-| Precio                              | Gratis y de código abierto         | De pago, en Steam                                |
-| Teclado y ratón                     | Llegan si pones «Entrada: Teclado» | Llega el ratón (clics y arrastre), no el teclado |
-| Comandos propios (añadir, importar) | **Sí**                             | No (sin teclado no se puede escribir ni pegar)   |
-| Rueda del ratón                     | No llega (se arrastra)             | No llega (se arrastra)                           |
-| Workshop                            | No                                 | Sí                                               |
-| Carpeta de este repositorio         | `lively/`                          | `wallpaper-engine/`                              |
+| | Lively Wallpaper | Wallpaper Engine |
+| --- | --- | --- |
+| Precio | Gratis y de código abierto | De pago, en Steam |
+| Teclado y ratón | Llegan si pones «Entrada: Teclado» | Llega el ratón (clics y arrastre), no el teclado |
+| Comandos propios (añadir, importar) | **Sí** | No (sin teclado no se puede escribir ni pegar) |
+| Rueda del ratón | No llega (se arrastra) | No llega (se arrastra) |
+| Workshop | No | Sí |
+| Carpeta de este repositorio | `lively/` | `wallpaper-engine/` |
 
 Con Lively puedes usar el teclado y los comandos propios; con Wallpaper Engine tienes el Workshop. Las instrucciones de cada uno están más abajo.
 
@@ -28,8 +28,8 @@ Con Lively puedes usar el teclado y los comandos propios; con Wallpaper Engine t
 - **Fondo animado** con terminales y código detrás de las ventanas.
 - **Sin internet:** todo va dentro de la carpeta, sin servidores ni fuentes remotas.
 
-| Engranaje ⚙ y ventana de mejoras                                              | Mi chuleta                                                     |
-| ----------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| Engranaje ⚙ y ventana de mejoras | Mi chuleta |
+| --- | --- |
 | ![Panel de ajustes abierto con la ventana de mejoras](capturas/2-ajustes.jpg) | ![Pestaña mi chuleta con favoritos](capturas/3-mi-chuleta.jpg) |
 
 La pestaña `ia` reúne comandos de Claude Code y términos de IA:
@@ -42,7 +42,7 @@ Lively es gratis: se instala desde la Microsoft Store (busca «Lively Wallpaper�
 
 ### a) Con el zip de la release
 
-1. Descarga `cheatsheets-lively-vX.Y.Z.zip` de la última _release_ de este repositorio. No lo descomprimas.
+1. Descarga `cheatsheets-lively-vX.Y.Z.zip` de la última *release* de este repositorio. No lo descomprimas.
 2. Abre Lively y arrastra el zip a su ventana. Aparece «Cheat sheets» en tu biblioteca; púlsalo para ponerlo de fondo.
 3. **Activa la caché de disco y el teclado** (pasos en «Dos ajustes que conviene activar», más abajo). Si te lo saltas, el tema funciona, pero pierde tus ajustes cada vez que cierras Lively.
 
@@ -84,7 +84,7 @@ Abre [«Cheat sheets code» en el Workshop](https://steamcommunity.com/sharedfil
 
 ### b) Con el zip de la release y el instalador
 
-1. Descarga `cheatsheets-wallpaper-engine-vX.Y.Z.zip` de la última _release_ de este repositorio.
+1. Descarga `cheatsheets-wallpaper-engine-vX.Y.Z.zip` de la última *release* de este repositorio.
 2. Descomprímelo en una carpeta.
 3. Clic derecho sobre `instalar.ps1` → **Ejecutar con PowerShell**. Si prefieres una terminal, abre PowerShell en esa carpeta y escribe:
 
@@ -102,6 +102,22 @@ El instalador no necesita administrador. Localiza Steam por el registro de Windo
 2. Abre Wallpaper Engine y entra en el editor (el botón **Create Wallpaper**).
 3. Arrastra el archivo `wallpaper-engine/index.html` al botón **Create Wallpaper**.
 4. Wallpaper Engine **copia** la carpeta; si después cambias archivos de este repositorio, los cambios no llegan solos a esa copia.
+
+## Instalar en macOS (con Plash)
+
+Wallpaper Engine y Lively son solo para Windows. En macOS, el tema se pone de fondo con **Plash**, una app gratuita que muestra una página web como fondo de escritorio. Estos pasos los probó un usuario en macOS:
+
+1. Clona el repositorio:
+
+   ```sh
+   git clone https://github.com/DonHeri/cheatsheets-wallpaper.git
+   ```
+
+2. Instala **Plash** desde la App Store (es gratis; la versión actual pide macOS 26.4 o superior).
+3. En el icono de Plash de la barra de menús: **Add Website…** → **Local Website…** y elige la carpeta `wallpaper-engine/` del repositorio.
+4. Para hacer clic en los comandos, activa **Browsing Mode** en ese mismo menú.
+
+**Atajos de teclado:** las hojas los muestran en formato Windows (`Ctrl`, `Alt`, `Win`). En macOS, la mayoría de `Ctrl` corresponde a `Cmd`, pero no todos; la pestaña «Atajos de Windows» no aplica.
 
 ## Usarlo sin Wallpaper Engine ni Lively
 
