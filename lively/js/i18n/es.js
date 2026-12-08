@@ -46,6 +46,7 @@ var T = {
   'mine.tag': 'Los comandos que has marcado, agrupados por herramienta.',
   'mine.vacio1': '☆ Aún no hay comandos en tu chuleta.',
   'mine.vacio2': 'Pasa el ratón por un comando y pulsa ☆ para añadirlo aquí.',
+  'estado.vieja': 'Comprobado hace más de 3 meses: conviene revisarla',
   'mine.seg1': 'mi chuleta',
   'mine.seg2': '{n} comandos',
   'mine.seg3': '{n} herramientas',

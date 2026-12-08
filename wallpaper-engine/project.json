@@ -79,6 +79,10 @@
             "value": "fastapi"
           },
           {
+            "label": "HTTP y APIs",
+            "value": "http"
+          },
+          {
             "label": "Python",
             "value": "python"
           },
@@ -87,12 +91,12 @@
             "value": "js"
           },
           {
-            "label": "CSS",
-            "value": "css"
+            "label": "Web",
+            "value": "web"
           },
           {
-            "label": "HTML",
-            "value": "html"
+            "label": "Regex",
+            "value": "regex"
           },
           {
             "label": "IA",

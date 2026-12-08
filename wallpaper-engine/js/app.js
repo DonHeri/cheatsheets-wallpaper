@@ -204,7 +204,8 @@ function updateMine() {
 }
 function segs(t) {
   return t.st.map(function (s, i) {
-    return '<span class="seg s' + i + '">' + (i === 0 && t.icon ? icon(t, 13) + ' ' : '') + esc(s) + '</span>';
+    var viejo = window.CS_CADUCIDAD.vieja(s);
+    return '<span class="seg s' + i + '"' + (viejo ? ' style="background:var(--warn);color:#0b0b0b" title="' + T('estado.vieja') + '"' : '') + '>' + (i === 0 && t.icon ? icon(t, 13) + ' ' : '') + esc(s) + '</span>';
   }).join('');
 }
 
